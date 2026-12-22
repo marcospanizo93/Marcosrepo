@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cuaderno de fuerza</title>
+<meta name="claude:search" content="App para registrar el entrenamiento de fuerza en el gimnasio. Se elige un programa, se apuntan series, kilos, repeticiones y RIR con botones grandes, y dibuja los discos que van en la barra. Propone el peso del día, cronometra el descanso y muestra 1RM estimado, récords y series por músculo. Fondo de madera de tarima con discos de colores. También: diario de gimnasio, workout tracker, gym log.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <h1>Cuaderno de fuerza</h1>
+  <button id="b-ajustes" class="txt" data-a="ajustes">Ajustes</button>
+  <claude-share></claude-share>
+</header>
+<main id="main"><p class="carga">Abriendo tu cuaderno…</p></main>
+<div id="descanso" role="timer" hidden>
+  <div class="relleno"></div>
+  <b id="d-t">0:00</b><span id="d-l">Descanso</span>
+  <button data-a="d-mas" data-n="-15" aria-label="Quitar 15 segundos">−15</button>
+  <button data-a="d-mas" data-n="15" aria-label="Añadir 15 segundos">+15</button>
+  <button data-a="d-fin">Saltar</button>
+</div>
+<nav aria-label="Secciones">
+  <a href="#entrenar">Entrenar</a><a href="#rutinas">Rutinas</a><a href="#historial">Historial</a><a href="#progreso">Progreso</a>
+</nav>
+<div id="aviso" role="status" popover="manual"></div>
+<dialog id="hoja" aria-labelledby="h-t"><div class="cab"><h2 id="h-t"></h2><button class="txt" data-a="cerrar">Cerrar</button></div><div id="h-c"></div></dialog>
+<script src="datos.js"></script>
+<script src="logica.js"></script>
+<script src="guardado.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
